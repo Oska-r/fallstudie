@@ -1,0 +1,46 @@
+const button_start_game = document.getElementById("start_game");
+button_start_game.addEventListener("click", start_game);
+
+const label_greeting = document.getElementById("greeting");
+
+const body = document.getElementById("body");
+
+function start_game() {
+  console.log("Game started");
+
+  body.removeChild(button_start_game);
+  body.removeChild(label_greeting);
+
+  const input_name = document.createElement("input");
+  input_name.id = "name";
+  const label_name = document.createElement("label");
+  label_name.id = "label_name";
+  label_name.textContent = "Spieler Name: ";
+  body.appendChild(label_name);
+  body.appendChild(input_name);
+
+  const button_start_game_after_name = document.createElement("button");
+  button_start_game_after_name.textContent = "Starte Spiel";
+  button_start_game_after_name.addEventListener("click", start_game_after_name);
+  button_start_game_after_name.id = "start_game_after_name";
+  body.appendChild(button_start_game_after_name);
+}
+
+function start_game_after_name() {
+  const input_name = document.getElementById("name");
+  const player_name = input_name.value;
+
+  if (!player_name) {
+    window.alert("Bitte gebe einen Namen ein.");
+    return;
+  }
+
+  const label_name = document.getElementById("label_name");
+  const button_start_game_after_name = document.getElementById(
+    "start_game_after_name",
+  );
+
+  body.removeChild(input_name);
+  body.removeChild(label_name);
+  body.removeChild(button_start_game_after_name);
+}
