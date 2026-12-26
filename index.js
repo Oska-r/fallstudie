@@ -9,6 +9,8 @@ const game_field = [];
 const rows = 4;
 const columns = 4;
 
+  const images = new Map();
+
 function start_game() {
   console.log("Game started");
 
@@ -55,26 +57,45 @@ function start_game_after_name() {
 
   const container = document.createElement("div");
   container.style.display = "grid";
+  container.style.gridTemplateRows = `repeat(${rows}, auto)`;
+  container.style.gridTemplateColumns = `repeat(${columns}, auto)`;
+
 
   let number_of_pairs = (rows * columns) / 2;
   const available_cards = [];
 
+
   for(let i = 0; i < number_of_pairs; i++){
     available_cards[i] = i;
     available_cards[number_of_pairs + i] = i;
+    images.set(i, "images/" + String(i + 1) + ".jpg");
   }
 
   for(let i = 0; i < rows; i++){
     game_field[i] = [];
     for(let j = 0; j < columns; j++){
-      const card = Math.floor(Math.random() * available_cards.length);
-      game_field[i][j] = available_cards[card];
+      const card_index = Math.floor(Math.random() * available_cards.length);
+      game_field[i][j] = available_cards[card_index];
 
       // Removes the card from the availabe cards
-      available_cards.splice(card, 1);
+      available_cards.splice(card_index, 1);
+
+      const card_button = document.createElement("button");
+      card_button.classList.add("card");
+      card_button.style.backgroundImage = 0;
+      card_button.id = String(i) + String(j);
+      card_button.addEventListener("click", card_clicked);
+      container.appendChild(card_button);
     }
   }
 
   body.appendChild(display);
   body.appendChild(container);
+}
+
+function card_clicked(event){
+  const card_button = event.currentTarget;
+  const i = Number(card_button.id[0]);
+  const j = Number(card_button.id[1]);
+  card_button.style.backgroundImage = "url(" + images.get(game_field[i][j]) + ")";
 }

@@ -1,1 +1,1 @@
-To be done.
+Alle verwendeten Bilder sind nach Angaben von Wikimedia Commons gemeinfrei.
