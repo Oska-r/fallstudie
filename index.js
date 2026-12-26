@@ -5,6 +5,10 @@ const label_greeting = document.getElementById("greeting");
 
 const body = document.getElementById("body");
 
+const game_field = [];
+const rows = 4;
+const columns = 4;
+
 function start_game() {
   console.log("Game started");
 
@@ -43,4 +47,34 @@ function start_game_after_name() {
   body.removeChild(input_name);
   body.removeChild(label_name);
   body.removeChild(button_start_game_after_name);
+
+  let round = 1;
+
+  const display = document.createElement("label");
+  display.textContent = "Spieler " + player_name + ", Runde: " + round;
+
+  const container = document.createElement("div");
+  container.style.display = "grid";
+
+  let number_of_pairs = (rows * columns) / 2;
+  const available_cards = [];
+
+  for(let i = 0; i < number_of_pairs; i++){
+    available_cards[i] = i;
+    available_cards[number_of_pairs + i] = i;
+  }
+
+  for(let i = 0; i < rows; i++){
+    game_field[i] = [];
+    for(let j = 0; j < columns; j++){
+      const card = Math.floor(Math.random() * available_cards.length);
+      game_field[i][j] = available_cards[card];
+
+      // Removes the card from the availabe cards
+      available_cards.splice(card, 1);
+    }
+  }
+
+  body.appendChild(display);
+  body.appendChild(container);
 }
