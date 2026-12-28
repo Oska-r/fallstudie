@@ -24,7 +24,7 @@ let waiting = false;
 
 const TIMEOUT_TIME = 3000;
 
-function start_name_selection(event) {
+function start_name_selection() {
   start_screen.hidden = true;
   name_screen.hidden = false;
 }
@@ -102,12 +102,10 @@ function card_clicked(event){
 
   if(clicks >= 2){
     const last_card = document.getElementById(last_card_id);
-    if(game_field[i][j] == game_field[Number(last_card_id[0])][Number(last_card_id[1])]){
+    if(game_field[i][j] === game_field[Number(last_card_id[0])][Number(last_card_id[1])]){
       solved += 1;
     } else{
       waiting = true;
-      card_button.disabled = false;
-      last_card.disabled = false;
       window.setTimeout(() => clear_cards([card_button, last_card]), TIMEOUT_TIME);
     }
     if(solved >= number_of_pairs){
@@ -130,6 +128,7 @@ function update_score_display(){
 function clear_cards(cards){
   for(const card of cards){
     card.style.backgroundImage = "";
+    card.disabled = false;
   }
   waiting = false;
 }
