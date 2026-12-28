@@ -34,8 +34,7 @@ ein `button`-Element erstellt. Dem Feld wird eine zufällige Zahl aus `available
 
 ## KI-Nutzung
 
-Der Code und die Texte sind alle selbst geschrieben. Am Ende des Projektes habe ich Claude das Projekt reviewen lassen
-um auf Tippfehler, unschöne Struktur und kleinere inhaltliche Verbesserungen hinzuweisen.
+Der Code und die Texte sind alle selbst geschrieben. Am Ende des Projektes habe ich Claude das Projekt reviewen lassen um auf Tippfehler, unschöne Struktur und kleinere inhaltliche Verbesserungen hinzuweisen (das Ergänzen von ? auf umgedrehte Karten, die Nutzung eines Formulars im HTML statt eines normalen Buttons mit `event.preventDefault()` im JavaScript und die Ergänzung eines Titels für die Karten für Screen-reader).
 
 ## Bilder
 
