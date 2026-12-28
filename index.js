@@ -5,8 +5,8 @@ const game_screen = document.getElementById("game_screen");
 const button_start_game_selection = document.getElementById("start_name_selection");
 button_start_game_selection.addEventListener("click", start_name_selection);
 
-const button_start_game = document.getElementById("start_game");
-button_start_game.addEventListener("click", start_game);
+const name_form = document.getElementById("name_form");
+name_form.addEventListener("submit", start_game);
 
 const images = new Map();
 
@@ -30,6 +30,9 @@ function start_name_selection(event) {
 }
 
 function start_game(event) {
+  // Prevents the form from reloading the page
+  event.preventDefault();
+
   const input_name = document.getElementById("name");
   player_name = input_name.value.trim();
 
@@ -100,7 +103,6 @@ function card_clicked(event){
   if(clicks >= 2){
     const last_card = document.getElementById(last_card_id);
     if(game_field[i][j] == game_field[Number(last_card_id[0])][Number(last_card_id[1])]){
-      last_card.disabled = true;
       solved += 1;
     } else{
       waiting = true;
