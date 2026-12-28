@@ -44,8 +44,8 @@ function start_game(event) {
   round = 1;
 
   const div_card_container = document.getElementById("card_container");
-  div_card_container.style.gridTemplateRows = `repeat(${rows}, auto)`;
-  div_card_container.style.gridTemplateColumns = `repeat(${columns}, auto)`;
+  div_card_container.style.gridTemplateRows = "repeat(" + String(rows) + ", auto)";
+  div_card_container.style.gridTemplateColumns = "repeat(" + String(columns) +", auto)";
 
   const available_cards = [];
 
