@@ -2,8 +2,8 @@ const start_screen = document.getElementById("start_screen");
 const name_screen = document.getElementById("name_screen");
 const game_screen = document.getElementById("game_screen");
 
-const button_start_game_selection = document.getElementById("start_name_selection");
-button_start_game_selection.addEventListener("click", start_name_selection);
+const button_start_name_selection = document.getElementById("start_name_selection");
+button_start_name_selection.addEventListener("click", start_name_selection);
 
 const name_form = document.getElementById("name_form");
 name_form.addEventListener("submit", start_game);
@@ -37,7 +37,7 @@ function start_game(event) {
   player_name = input_name.value.trim();
 
   if (!player_name) {
-    window.alert("Bitte gebe einen Namen ein.");
+    window.alert("Bitte gib einen Namen ein.");
     return;
   }
 
@@ -46,20 +46,30 @@ function start_game(event) {
 
   round = 1;
 
-  const div_card_container = document.getElementById("card_container");
-  div_card_container.style.gridTemplateRows = "repeat(" + String(rows) + ", auto)";
-  div_card_container.style.gridTemplateColumns = "repeat(" + String(columns) +", auto)";
+  const available_cards = create_cards();
+  render_field(available_cards);
+  update_score_display();
+}
 
+function create_cards() {
   const available_cards = [];
 
   for(let i = 0; i < number_of_pairs; i++){
-    // Each pair gets assigned a unique number, here we have an array with all numbers with need for the pairs twice
+    // Each pair gets assigned a unique number, here we have an array with every number twice
     available_cards[i] = i;
     available_cards[number_of_pairs + i] = i;
 
     // Maps the unique number per pair to an image
     images.set(i, "images/" + String(i + 1) + ".jpg");
   }
+
+  return available_cards;
+}
+
+function render_field(available_cards) {
+  const div_card_container = document.getElementById("card_container");
+  div_card_container.style.gridTemplateRows = "repeat(" + String(rows) + ", auto)";
+  div_card_container.style.gridTemplateColumns = "repeat(" + String(columns) + ", auto)";
 
   for(let i = 0; i < rows; i++){
     game_field[i] = [];
@@ -74,16 +84,13 @@ function start_game(event) {
       const card_button = document.createElement("button");
       card_button.id = String(i) + String(j);
       card_button.classList.add("card");
-      //So a screen-reader can read the cards
+      // So a screen-reader can read the cards
       card_button.title = "Karte " + (i * columns + j + 1);
-      card_button.style.backgroundImage = "";
       card_button.addEventListener("click", card_clicked);
 
       div_card_container.appendChild(card_button);
     }
   }
-
-  update_score_display();
 }
 
 function card_clicked(event){

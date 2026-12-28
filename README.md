@@ -16,7 +16,7 @@ Eine Web-Applikation zum Memory-Spielen, erstellt mithilfe von HTML, CSS und Jav
 
 ## Aufbau
 
-Das Projekt ist in `index.html` für die Startseite, die Namenseingabe und das Spielfeld, `style.css` für das Aussehen, `index-js` für die Spiel Logik und den Ordner `images/` für die Kartenbilder aufgeteilt.
+Das Projekt ist in `index.html` für die Startseite, die Namenseingabe und das Spielfeld, `style.css` für das Aussehen, `index.js` für die Spiellogik und den Ordner `images/` für die Kartenbilder aufgeteilt.
 
 ## Funktionsweise
 
@@ -31,6 +31,11 @@ ein `button`-Element erstellt. Dem Feld wird eine zufällige Zahl aus `available
   3. Wenn `clicks` bei 2 ist, wird überprüft, ob die angeklickte Karte dieselbe Zahl aus `game_field` hat wie die vorherige angeklickte Karte, deren ID immer gespeichert wird.
      - Falls ja, bleiben beide Karten deaktiviert und `solved` wird um 1 erhöht. Ist `solved` so groß wie `number_of_pairs`, ist das Spiel vorbei.
      - Falls nein, wird `waiting` auf `true` gesetzt und die Karten werden mittels `setTimeout` nach 3 Sekunden wieder verdeckt.
+
+## KI-Nutzung
+
+Der Code und die Texte sind alle selbst geschrieben. Am Ende des Projektes habe ich Claude das Projekt reviewen lassen
+um auf Tippfehler, unschöne Struktur und kleinere inhaltliche Verbesserungen hinzuweisen.
 
 ## Bilder
 
